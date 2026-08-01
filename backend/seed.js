@@ -1,15 +1,8 @@
-const slugify = require("slugify");
-const mongoose = require("mongoose");
-require("dotenv").config();
-
-const Product = require("./models/Product");
-
 const sampleProducts = [
   {
     name: "Amethyst Silk Saree",
     brand: "Weaves of India",
-    description:
-      "Pure mulberry silk saree in purple and gold, woven with a delicate zari border. A timeless festive staple.",
+    description: "Pure mulberry silk saree in purple and gold, woven with a delicate zari border.",
     price: 6999,
     discountPrice: 5299,
     category: "Women",
@@ -21,7 +14,7 @@ const sampleProducts = [
     isFeatured: true,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1641699862936-be9f49b1c38d?w=800&q=80",
+        url: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900",
         publicId: ""
       }
     ]
@@ -30,20 +23,19 @@ const sampleProducts = [
   {
     name: "Ivory Wrap Dress",
     brand: "Studio Bloom",
-    description:
-      "A flowing sleeveless dress in soft ivory, cut for easy movement and finished with a delicate floral trim.",
+    description: "Flowing sleeveless wrap dress.",
     price: 3299,
     discountPrice: 2399,
     category: "Women",
     subCategory: "Dresses",
-    sizes: ["XS", "S", "M", "L"],
+    sizes: ["XS","S","M","L"],
     colors: ["Ivory"],
     stock: 30,
-    tags: ["new", "trending"],
+    tags: ["new"],
     isFeatured: true,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1612847760086-f481d7b93de2?w=800&q=80",
+        url: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900",
         publicId: ""
       }
     ]
@@ -52,20 +44,19 @@ const sampleProducts = [
   {
     name: "Blush Tee & Shorts Set",
     brand: "Studio Bloom",
-    description:
-      "A matching loungewear set in soft blush and white cotton jersey.",
+    description: "Soft cotton loungewear.",
     price: 1899,
     discountPrice: 1399,
     category: "Women",
     subCategory: "Co-ords",
-    sizes: ["XS", "S", "M", "L"],
-    colors: ["Blush Pink", "White"],
+    sizes: ["XS","S","M","L"],
+    colors: ["Pink"],
     stock: 30,
-    tags: ["new", "loungewear"],
+    tags: ["loungewear"],
     isFeatured: false,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1529635457390-aa69ba54d77d?w=800&q=80",
+        url: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=900",
         publicId: ""
       }
     ]
@@ -74,20 +65,19 @@ const sampleProducts = [
   {
     name: "Classic Oxford Shirt",
     brand: "Hartley & Co.",
-    description:
-      "A tailored cotton oxford shirt with mother-of-pearl buttons.",
+    description: "Premium cotton oxford shirt.",
     price: 2199,
     discountPrice: 1699,
     category: "Men",
     subCategory: "Shirts",
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    colors: ["White", "Black"],
+    sizes: ["S","M","L","XL"],
+    colors: ["White"],
     stock: 40,
-    tags: ["formal", "essentials"],
+    tags: ["formal"],
     isFeatured: false,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1507680434567-5739c80be1ac?w=800&q=80",
+        url: "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=900",
         publicId: ""
       }
     ]
@@ -96,20 +86,19 @@ const sampleProducts = [
   {
     name: "Brown Utility Jacket",
     brand: "Northline",
-    description:
-      "A lightweight brown jacket with patch pockets and a relaxed fit.",
+    description: "Relaxed utility jacket.",
     price: 4599,
     discountPrice: 3299,
     category: "Men",
     subCategory: "Jackets",
-    sizes: ["M", "L", "XL"],
+    sizes: ["M","L","XL"],
     colors: ["Brown"],
     stock: 18,
-    tags: ["new", "winter"],
+    tags: ["winter"],
     isFeatured: true,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1617114919297-3c8ddb01f599?w=800&q=80",
+        url: "https://images.unsplash.com/photo-1548883354-94bcfe321cbb?w=900",
         publicId: ""
       }
     ]
@@ -118,20 +107,19 @@ const sampleProducts = [
   {
     name: "Ivory Embroidered Flats",
     brand: "Marchetti",
-    description:
-      "Hand-embroidered flat shoes in ivory with delicate detailing.",
+    description: "Comfortable embroidered flats.",
     price: 2799,
     discountPrice: 1999,
     category: "Footwear",
     subCategory: "Flats",
-    sizes: ["5", "6", "7", "8", "9"],
+    sizes: ["5","6","7","8","9"],
     colors: ["Ivory"],
     stock: 26,
     tags: ["bestseller"],
     isFeatured: true,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1777980336081-5c5c2fbd0441?w=800&q=80",
+        url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900",
         publicId: ""
       }
     ]
@@ -140,20 +128,19 @@ const sampleProducts = [
   {
     name: "Cloudstep Running Sneakers",
     brand: "Northline",
-    description:
-      "Breathable knit sneakers with responsive cushioned sole.",
+    description: "Lightweight knit sneakers.",
     price: 3999,
     discountPrice: 2999,
     category: "Footwear",
     subCategory: "Sneakers",
-    sizes: ["6", "7", "8", "9", "10", "11"],
-    colors: ["White", "Black"],
+    sizes: ["6","7","8","9","10"],
+    colors: ["White"],
     stock: 35,
-    tags: ["trending", "sport"],
+    tags: ["sport"],
     isFeatured: false,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1588775692389-3e164cb8a576?w=800&q=80",
+        url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900",
         publicId: ""
       }
     ]
@@ -162,20 +149,19 @@ const sampleProducts = [
   {
     name: "Festive Kurta for Little Ones",
     brand: "Little Anokhi",
-    description:
-      "A soft breathable kurta set for kids in festive tones.",
+    description: "Kids festive kurta.",
     price: 1499,
     discountPrice: 1099,
     category: "Kids",
     subCategory: "Ethnic Wear",
-    sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y"],
-    colors: ["Yellow", "Red"],
+    sizes: ["2-3Y","4-5Y","6-7Y"],
+    colors: ["Yellow"],
     stock: 20,
-    tags: ["festive", "kids"],
+    tags: ["kids"],
     isFeatured: false,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1525373761544-a828e4bb1674?w=800&q=80",
+        url: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=900",
         publicId: ""
       }
     ]
@@ -184,20 +170,19 @@ const sampleProducts = [
   {
     name: "Blush Quilted Purse",
     brand: "Maison Rose",
-    description:
-      "A soft quilted purse in blush pink with floral detailing.",
+    description: "Elegant blush handbag.",
     price: 3499,
     discountPrice: 2599,
     category: "Accessories",
     subCategory: "Bags",
     sizes: ["One Size"],
-    colors: ["Blush Pink"],
+    colors: ["Pink"],
     stock: 24,
-    tags: ["new", "accessories"],
+    tags: ["bags"],
     isFeatured: true,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1634419446253-a1da206cf824?w=800&q=80",
+        url: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900",
         publicId: ""
       }
     ]
@@ -206,56 +191,21 @@ const sampleProducts = [
   {
     name: "Velvet Matte Lipstick Duo",
     brand: "Nectar & Bloom",
-    description:
-      "Two long-wear matte lipsticks lightweight and hydrating.",
+    description: "Long lasting matte lipstick.",
     price: 1299,
     discountPrice: 899,
     category: "Beauty",
     subCategory: "Makeup",
     sizes: ["One Size"],
-    colors: ["Red", "Rose"],
+    colors: ["Red"],
     stock: 60,
-    tags: ["bestseller", "beauty"],
+    tags: ["beauty"],
     isFeatured: true,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&q=80",
+        url: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900",
         publicId: ""
       }
     ]
   }
 ];
-
-
-const seedProducts = async () => {
-  try {
-
-    await mongoose.connect(process.env.MONGO_URI);
-
-    console.log("MongoDB connected");
-
-    await Product.deleteMany({});
-    console.log("Old products deleted");
-
-    const productsWithSlug = sampleProducts.map((product, index) => ({
-  ...product,
-  slug: slugify(`${product.name}-${index}`, {
-    lower: true,
-    strict: true
-  })
-}));
-
-await Product.insertMany(productsWithSlug);
-
-    console.log("Products seeded successfully");
-
-    process.exit();
-
-  } catch (error) {
-    console.log(error);
-    process.exit(1);
-  }
-};
-
-
-seedProducts();
