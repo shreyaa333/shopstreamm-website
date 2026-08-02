@@ -44,7 +44,7 @@ const HeroBanner = () => (
       >
         <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-glow ring-1 ring-white/10">
           <img
-            src="https://images.unsplash.com/photo-1609534927279-5d8c599f3ea6?w=900&q=80"
+            src="https://plus.unsplash.com/premium_photo-1673758905770-a62f4309c43c?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
             alt="Model wearing a blush pink editorial look"
             className="h-full w-full object-cover"
           />
