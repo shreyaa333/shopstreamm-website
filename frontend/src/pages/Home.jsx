@@ -111,7 +111,7 @@ const Home = () => {
           </div>
           <div className="hidden lg:block h-full">
             <img
-              src="https://images.unsplash.com/photo-1609533960426-1e79f14e787f?w=900&q=80"
+              src="https://images.unsplash.com/photo-1632129460818-7e7fb9603a53?q=80&w=1998&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               alt="Festive ethnic wear collection"
               className="h-full w-full object-cover"
             />
